@@ -584,12 +584,12 @@ button { font: inherit; }
   .h-card--row .h-card-in p { display: block; font-size: 13px; }
 }
 
-/* 숨긴 카드 묶음 — 2026-11-18 오너 시험(app/page.tsx 위 주석). 숙면치과 계열과 같은 꼴: 쪽 맨 위에 깔고(z-index:-1) 히어로가 덮는다.
-   히어로(불투명 사진·바탕)보다 길어지면 아래로 비치므로 바로 다음 구획(보이는 카드 줄)에 같은 바탕색을 깐다.
-   되돌리기 = 이 블록과 page.tsx 의 .home-cards--behind 구획을 지운다. */
-/* 11-19 히어로 안 맨 앞으로 옮김 — 히어로가 isolation:isolate·overflow:hidden 이라 z-index:-3 은 사진(-2)·그늘(-1) 아래에 깔리고 히어로 밖으로 비치지 않는다 */
-.hero .home-cards.home-cards--behind { position: absolute; top: 0; left: 0; right: 0; z-index: -3; padding: calc(var(--hd-h) + 40px) 0 0; pointer-events: none; }
-@media (max-width: 640px) { .hero .home-cards.home-cards--behind { padding-top: calc(var(--hd-h) + 8px); } }
+/* 11-18 숨긴 카드 묶음(.home-cards--behind)은 2026-12-11 지움 — 카드는 머리말 바로 밑에 보이게(app/page.tsx).
+   사진 띠(이고운 히어로)는 카드 아래로 내려와 머리말과 겹치지 않으므로 위 여백·높이를 줄인다. */
+.hero.hero--ego.hero--below { min-height: max(560px, min(78svh, 760px)); }
+.hero.hero--ego.hero--below .hero-in { padding-top: 52px; }
+.hero.hero--ego.hero--below .hero-copy { padding-top: 40px; }
+.hero.hero--ego.hero--below .hero-lead { margin-top: 0; font-size: clamp(19px, 1.9vw, 26px); font-weight: 700; line-height: 1.5; color: #fff; }
 
 /* 홈 머리말 메뉴(11-19) — 투명 머리말이 내려가며 밝은 유리로 바뀌면 메뉴 글자·햄버거도 어두운 색으로 */
 .hd--overlay.is-scrolled .hd-nav a { color: var(--ink-2); }

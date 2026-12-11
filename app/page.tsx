@@ -94,26 +94,35 @@ export default function HomePage() {
       {/* ★ 홈 정규 주소는 끝에 '/' — 네이버에서 홈에 카드가 붙은 홈 6곳 모두 이 꼴(2026-10-02). Next 메타데이터가 '/' 를 떼므로 직접 낸다 */}
       <link rel="canonical" href={`${SITE_URL}/`} />
       <meta property="og:url" content={`${SITE_URL}/`} />
-      <SiteHeader overlay nosublink />
+      <SiteHeader nav={false} />
       <main id="main">
-        {/* ───── 히어로 = 첫 화면 (2026-11-17 오너 "이고운치과처럼") ─────
-            이고운 첫 화면 꼴: 사진 전체 배경 · 투명 머리말 · 위 영문 작은 줄 · 아래쪽에 큰 제목 두 줄 → 한 줄 소개 → 예약·전화 → 가는 선 → 사실 넷.
-            ★ h1 글자는 그대로(화정치과 · 동그라미치과의원 / 뽑기 전에 … 화정 치과) — 그 검색어 홈 순위는 h1 안 낱말이 정한다(아래 10-07 기록).
-              줄바꿈은 <br /> 앞에 띄어쓰기를 남겨 '있는지 먼저' 로 읽히게 한다.
-            ★ h1 에는 등장 효과를 걸지 않는다(검색 재료는 가리지 않는다 — components/Motion.tsx 원칙). */}
-        <section className="hero hero--ego" aria-labelledby="h-home">
-          {/* ───── 숨긴 카드 묶음 (2026-11-18 오너 시험 — 파일 위 주석) ─────
-              HTML·렌더 모두 쪽 맨 위(머리말 아래)에 카드 6장 = 첫 사진 링크 6개 = ItemList 6개. 히어로 사진이 위에 그려져 화면엔 안 보인다.
-              11-19 히어로 안으로 옮김 — 히어로가 overflow:hidden 이라 폰에서 히어로보다 길어도 아래 구획으로 비치지 않는다.
-              키보드 이동만 건너뛰게 tabIndex -1(안 보이는 링크에 초점이 가지 않게).
-              ★ 카드 6장은 content/focus-cards-v1.json(lib/focus.ts) 한 곳에서 나온다 — <h3> 와 ItemList.name 이 글자까지 같아야 카드 줄이 붙는다.
-              ★★ 사진도 ItemList 와 같은 URL(정사각 800×800) — 2026-09-14 실측: 화면 <img> 와 ItemList 사진이 겹쳐야(6/6) 카드 줄이 붙었다. */}
-          <div className="home-cards home-cards--behind" role="presentation">
-            <div className="wrap home-cards-grid home-cards-grid--row">
-              {carousel.map((c) => (
-                <Link key={c.path} href={c.path} className="h-card h-card--row" tabIndex={-1}>
+        {/* ───── 첫 화면 = 작은 h1 + 보이는 카드 6장 (2026-12-11 오너 "healthguidebook 방식 그대로 shop 에도") ─────
+            healthguidebook.co.kr(광화문치과 통합 1위·카드 6): 머리말(로고·메뉴 1·전화) 바로 밑 카드 6장 → 그 아래 긴 글.
+            shop 기록(10-07·10-12): 그 검색어 홈 순위는 '맨 위 h1 안의 낱말'이 정한다 → 11-17 판처럼 h1 을 카드 위 작은 줄로(store 와 같은 짜임).
+            11-18 숨긴 카드 묶음(사람에게 안 보이는 링크)은 지웠다 — 카드는 보이게. 이고운 사진 띠·본문은 그 아래 그대로. */}
+        <section className="home-cards" aria-label="화정치과 진료 안내">
+          <div className="wrap">
+            <div className="home-top">
+              <span className="eyebrow">고양시 덕양구 화정동 · 3호선 화정역</span>
+              <h1 id="h-home">
+                <span className="h1-kw">화정치과 · 동그라미치과의원</span>
+                뽑기 전에 살릴 수 있는지 먼저 보는{' '}
+                <em>
+                  화정 치과
+                  {/* 병원 이름 '동그라미' — 손으로 그린 동그라미가 검색어를 감싼다(장식, 글자 아님). app/globals.css .home-top .circ */}
+                  <svg className="circ" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <path pathLength={1} d="M252 16C198 2 78 4 30 30C-4 50 26 90 150 92C268 94 312 62 282 30C262 10 196 6 138 12" />
+                  </svg>
+                </em>
+              </h1>
+            </div>
+            {/* ★ 카드 6장은 content/focus-cards-v1.json(lib/focus.ts) 한 곳 — <h3> 와 ItemList.name 이 글자까지 같아야 카드 줄이 붙는다.
+                ★★ 사진도 ItemList 와 같은 URL(정사각 800×800) — 2026-09-14 실측: 화면 <img> 와 ItemList 사진이 겹쳐야(6/6) 카드 줄이 붙었다. */}
+            <div className="grid grid--3 home-cards-grid">
+              {carousel.map((c, i) => (
+                <Link key={c.path} href={c.path} className="h-card">
                   <span className="h-card-img">
-                    <img src={c.image} alt={c.alt} width={800} height={800} decoding="async" />
+                    <img src={c.image} alt={c.alt} width={800} height={800} loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
                   </span>
                   <span className="h-card-in">
                     <span className="card-tag">{c.tag}</span>
@@ -124,6 +133,10 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* ───── 사진 띠 (2026-11-17 이고운 첫 화면 → 12-11 카드 아래로) — 큰 제목은 위 h1 로 올렸으므로 여기는 소개·예약·사실 넷만 ───── */}
+        <section className="hero hero--ego hero--below" aria-label="동그라미치과의원 안내">
           <div className="hero-bg">
             <img src={HERO.src} alt={HERO.alt} fetchPriority="high" decoding="async" width={1920} height={1330} />
           </div>
@@ -131,29 +144,6 @@ export default function HomePage() {
           <div className="wrap hero-in">
             <p className="hero-eyebrow enter">CIRCLE DENTAL CLINIC · 화정</p>
             <div className="hero-copy">
-              {/* 아래 10-07~10-27 기록 = 이 h1 의 낱말·순서가 정해진 내력(예전엔 카드 위 .home-top 에 있었다)
-                  ★ 10-07 시험(오너 GO "shop 홈 시험해보자"): 큰 제목 한 줄만 카드 위로 — 문구는 그대로, 위치만.
-                  10-06 22:58 '화정 치과' 통합에서 빠지고 웹탭 11→16. 첫 화면을 카드로 바꿀 때 h1 이 1,699px 로 내려간 것이 후보.
-                  → 결과: 09:58 재독, 10:59 '화정동 치과' 홈 웹탭 45밖 → 11위(3회 같음). '화정 치과'는 17위 그대로(h1 에 그 꼴 없음).
-                  ★ 10-07 2차 시험(cd9639c): h1 낱말을 '화정 치과'로, '화정동 치과'는 위 작은 줄로 → '화정동 치과' 11위 → 45밖. 실패 → 1차로 되돌림.
-                  ⛔ 결론: 그 검색어 홈 순위는 '맨 위 h1 안의 그 낱말'이 정한다(맨 위 작은 줄로는 안 됨, h1 을 아래로 내려도 안 됨).
-                  ★ 10-07 3차(오너 GO "광화문 선치과 그 업체처럼"): h1 맨 앞에 '화정치과 동그라미치과의원' 줄.
-                  ★ 2026-10-08 네 검색어 집중판: '화정동 치과'는 /area/hwajeong-1 이 맡는다 → 홈 h1 끝 낱말을 '화정 치과'로.
-                  ★ 2026-10-27 f7df14d 에서 '화정치과 동그라미치과의원'(검색어를 병원 이름처럼 붙인 꼴)을 '동그라미치과의원'으로 바꿨다가,
-                  오너 "붙여쓴것도 넣긴 해야지" → 붙여 쓴 '화정치과'를 h1 맨 앞에 되살리되 가운뎃점으로 병원 이름과 떼어 둔다(이름 꼴 X). */}
-              <h1 id="h-home">
-                <span className="h1-kw">화정치과 · 동그라미치과의원</span>
-                뽑기 전에 살릴 수 있는지{' '}
-                <br className="br-wide" />
-                먼저 보는{' '}
-                <em>
-                  화정 치과
-                  {/* 병원 이름 '동그라미' — 손으로 그린 동그라미가 검색어를 감싼다(장식, 글자 아님). app/theme-warm.css .hero .circ */}
-                  <svg className="circ" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                    <path pathLength={1} d="M252 16C198 2 78 4 30 30C-4 50 26 90 150 92C268 94 312 62 282 30C262 10 196 6 138 12" />
-                  </svg>
-                </em>
-              </h1>
               <p className="hero-lead enter enter-2">
                 화정 치과 동그라미치과의원은 통합치의학과 전문의 세 명이 자연치아를 남길 수 있는지부터 확인합니다.
               </p>

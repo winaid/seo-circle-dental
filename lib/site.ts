@@ -33,9 +33,9 @@ export const HOME_TITLE = '화정치과';
 /**
  * 검색 결과 '사이트 이름' 줄(도메인 위) — og:site_name · WebSite name 에만 쓴다 (2026-11-03 오너 "도메인 위에 제목은 ○○치과 • 동그라미치과 이런식으로").
  *   부산치과 1위 사이트 이름 줄 = '부산치과 • 서울뿌리튼튼치과' 와 같은 꼴. 제목 꼬리·RSS·applicationName 은 SITE_NAME 그대로.
- * ⚠️ store = '덕양구치과 • 동그라미치과', co.kr = '덕양구 화정 동그라미치과의원' — 세 도메인 이름이 같은 글자가 되지 않게.
+ * ⚠️ store = '덕양구치과 | 동그라미치과', co.kr = '덕양구 화정 동그라미치과의원' — 세 도메인 이름이 같은 글자가 되지 않게.
  */
-export const SEARCH_SITE_NAME = '화정치과 • 동그라미치과';
+export const SEARCH_SITE_NAME = '화정치과 | 동그라미치과'; // 2026-12-11 '•' → '|' (오너 "healthguidebook 방식" — 그쪽 '광화문치과 | 광화문선치과', 이름 줄엔 '|' 앞만)
 /** 검색어 그대로의 사이트 별칭 — WebSite.alternateName, og:site_name 보조 */
 export const SITE_ALIASES = ['화정 치과', '화정역 치과', '화정치과', '화정역치과'] as const;
 /*
